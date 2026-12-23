@@ -42,7 +42,7 @@ jobs:
       # same job as the unlock guarantees the unlock runs after it.
       - name: Lock the Publish PR
         if: github.event_name != 'pull_request'
-        uses: flipbook-labs/changewrite/publish-lock@v0.17.0
+        uses: flipbook-labs/changewrite/publish-lock@v0.17.1
         with:
           locked: true
           url: ${{ env.RUN_URL }}
@@ -68,7 +68,7 @@ jobs:
         id: base
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-      - uses: flipbook-labs/changewrite@v0.17.0
+      - uses: flipbook-labs/changewrite@v0.17.1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           pr-token: ${{ steps.app-token.outputs.token }}
@@ -77,7 +77,7 @@ jobs:
 
       - name: Unlock the Publish PR
         if: github.event_name != 'pull_request'
-        uses: flipbook-labs/changewrite/publish-lock@v0.17.0
+        uses: flipbook-labs/changewrite/publish-lock@v0.17.1
         with:
           locked: false
           base-sha: ${{ steps.base.outputs.sha }}
